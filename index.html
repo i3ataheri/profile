@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة الملفات الشخصية - عبدالله البلوشي</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <a href="../index.html" class="nav-btn home-right" title="الرئيسية">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <a href="https://ta.mnu.workers.dev/portfolio/" class="nav-btn briefcase-left" title="معرض الاعمال">
+        <i class="fa-solid fa-briefcase"></i>
+    </a>
+
+    <header class="main-header">
+        <h1>قائمة الملفات الشخصية</h1>
+    </header>
+
+    <main class="grid-layout" id="profileGrid"></main>
+
+    <script>
+        // لینک‌های شخصی‌سازی شده و خاص شما
+        const flowerIcons = [
+            "https://fonts.gstatic.com/s/e/notoemoji/latest/1f339/512.gif", 
+            "https://images.emojiterra.com/google/noto-emoji/animated-emoji/26a1.gif", 
+            "https://fonts.gstatic.com/s/e/notoemoji/latest/1f337/512.gif", 
+            "https://fonts.gstatic.com/s/e/notoemoji/latest/1f338/512.gif", 
+            "https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/1024px/1f34e.png", 
+            "https://fonts.gstatic.com/s/e/notoemoji/latest/1f490/512.gif", 
+            "https://images.emojiterra.com/google/android-11/1024px/1f95d.png", 
+            "https://fonts.gstatic.com/s/e/notoemoji/latest/1f33f/512.gif", 
+            "https://fonts.gstatic.com/s/e/notoemoji/latest/1f331/512.gif", 
+            "https://images.emojiterra.com/google/android-11/1024px/1f54b.png", 
+            "https://fonts.gstatic.com/s/e/notoemoji/latest/1f340/512.gif", 
+            "https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/1024px/1f1f8-1f1e6.png", 
+            "https://fonts.gstatic.com/s/e/notoemoji/latest/1f344/512.gif", 
+            "https://images.emojiterra.com/google/noto-emoji/unicode-17.0/color/1024px/1f977.png", 
+            "https://images.emojiterra.com/google/noto-emoji/animated-emoji/1f947.gif", 
+            "https://fonts.gstatic.com/s/e/notoemoji/latest/1f332/512.gif", 
+            "https://images.emojiterra.com/google/noto-emoji/animated-emoji/1f525.gif", 
+            "https://fonts.gstatic.com/s/e/notoemoji/latest/1f353/512.gif", 
+            "https://fonts.gstatic.com/s/e/notoemoji/latest/1f352/512.gif", 
+            "https://fonts.gstatic.com/s/e/notoemoji/latest/1f34e/512.gif"
+        ];
+
+        const grid = document.getElementById('profileGrid');
+
+        for (let i = 1; i <= 20; i++) {
+            const card = document.createElement('div');
+            card.className = 'glass-card';
+            const iconUrl = flowerIcons[(i - 1) % flowerIcons.length]; 
+            
+            card.innerHTML = `
+                <span class="num">${i.toString().padStart(2, '0')}</span>
+                <img src="${iconUrl}" class="profile-img-3d" alt="3d-icon">
+                <div class="title-group">
+                    <span class="title-ar">ملف الشخصي ${i}</span>
+                </div>
+                <a href="#" class="view-btn">عرض الملف</a>
+            `;
+            grid.appendChild(card);
+        }
+    </script>
+</body>
+</html>
